@@ -1,0 +1,133 @@
+{
+  "name": "vocal-remover",
+  "version": "1.0.0",
+  "description": "A privacy-first desktop app that removes vocals from audio files",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "cross-env NODE_ENV=development electron .",
+    "dev": "concurrently \"npm run start\" \"vite\"",
+    "clean": "rimraf dist",
+    "build": "vite build",
+    "preview": "vite preview",
+    "generate-icons": "node scripts/generate-icons.js",
+    "electron-build": "npm run generate-icons && npm run build && electron-builder",
+    "copy-main": "node scripts/copy-main.js",
+    "build:mac": "npm run generate-icons && npm run build && npm run copy-main && electron-builder --mac",
+    "build:win": "npm run generate-icons && npm run build && electron-builder --win",
+    "build:linux": "npm run generate-icons && npm run build && electron-builder --linux",
+    "release:patch": "npm version patch && npm run build:all",
+    "release:minor": "npm version minor && npm run build:all",
+    "release:major": "npm version major && npm run build:all",
+    "build:all": "npm run build:mac && npm run build:win && npm run build:linux"
+  },
+  "author": "Param Harrison",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "ffmpeg-static": "^5.2.0",
+    "music-metadata": "^7.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-dropzone": "^14.2.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.5.0",
+    "concurrently": "^8.2.2",
+    "copyfiles": "^2.4.1",
+    "cross-env": "^7.0.3",
+    "electron": "^29.4.6",
+    "electron-builder": "^24.13.3",
+    "rimraf": "^6.0.1",
+    "terser": "^5.39.2",
+    "vite": "^6.3.5",
+    "vite-plugin-static-copy": "^3.0.0",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "com.vocalremover.app",
+    "productName": "Vocal Remover",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Param-Harrison",
+        "repo": "vocal-remover"
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!**/node_modules/*.d.ts",
+      "!**/node_modules/.bin",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+    ],
+    "extraResources": [
+      {
+        "from": "node_modules/electron-updater",
+        "to": "app.asar.unpacked/node_modules/electron-updater"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/electron-updater/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icons/icon.icns",
+      "target": [
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icons/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icons",
+      "category": "Utility"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronDownload": {
+      "mirror": "https://npmmirror.com/mirrors/electron/"
+    },
+    "asar": true,
+    "compression": "maximum",
+    "removePackageScripts": true,
+    "removePackageKeywords": true,
+    "extraMetadata": {
+      "main": "dist/main.js"
+    },
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

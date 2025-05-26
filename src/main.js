@@ -30,27 +30,26 @@ try {
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
 
-  // Handle update errors gracefully
+  // Handle update errors silently
   autoUpdater.on('error', (error) => {
     console.warn('Auto-updater error:', error);
-    // Don't show error to user unless it's a critical error
-    if (error.code === 'ERR_UPDATER_INVALID_RELEASE_FEED') {
-      console.log('Update feed not available - skipping auto-updates');
-    }
   });
 
   // Handle update events
-  autoUpdater.on('update-available', () => {
-    dialog.showMessageBox({
-      type: 'info',
-      title: 'Update Available',
-      message: 'A new version is available. Would you like to download it now?',
-      buttons: ['Yes', 'No']
-    }).then(({ response }) => {
-      if (response === 0) {
-        autoUpdater.downloadUpdate();
-      }
-    });
+  autoUpdater.on('update-available', (info) => {
+    // Only show dialog if there's a new version
+    if (info.version) {
+      dialog.showMessageBox({
+        type: 'info',
+        title: 'Update Available',
+        message: `Version ${info.version} is available. Would you like to download it now?`,
+        buttons: ['Yes', 'No']
+      }).then(({ response }) => {
+        if (response === 0) {
+          autoUpdater.downloadUpdate();
+        }
+      });
+    }
   });
 
   autoUpdater.on('update-downloaded', () => {

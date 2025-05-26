@@ -89,14 +89,31 @@ h1 .icon {
   width: 2.25rem;
   height: 2.25rem;
   color: var(--accent-color);
-  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.2));
+  filter: drop-shadow(0 1px 2px rgba(99, 102, 241, 0.15));
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateY(1px);
+  shape-rendering: geometricPrecision;
+}
+
+:root[data-theme="light"] h1 .icon {
+  filter: drop-shadow(0 1px 2px rgba(99, 102, 241, 0.1));
+}
+
+:root[data-theme="dark"] h1 .icon {
+  filter: drop-shadow(0 1px 2px rgba(99, 102, 241, 0.2));
 }
 
 h1:hover .icon {
   transform: translateY(1px) scale(1.05);
-  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3));
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.2));
+}
+
+:root[data-theme="light"] h1:hover .icon {
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.15));
+}
+
+:root[data-theme="dark"] h1:hover .icon {
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.25));
 }
 
 .logo-text {
@@ -155,7 +172,8 @@ h1:hover .icon {
 }
 
 .theme-toggle:hover .icon {
-  transform: rotate(15deg);
+  transform: rotate(15deg) scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3));
 }
 
 main {
@@ -249,12 +267,45 @@ main {
   width: 3.5rem;
   height: 3.5rem;
   color: var(--accent-color);
-  transition: transform 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin-bottom: 0.5rem;
+  filter: drop-shadow(0 2px 3px rgba(99, 102, 241, 0.15));
+  transform: translateY(2px);
+  shape-rendering: geometricPrecision;
+}
+
+:root[data-theme="light"] .drop-zone .icon-lg {
+  filter: drop-shadow(0 2px 3px rgba(99, 102, 241, 0.1));
+}
+
+:root[data-theme="dark"] .drop-zone .icon-lg {
+  filter: drop-shadow(0 2px 3px rgba(99, 102, 241, 0.2));
 }
 
 .drop-zone:hover .icon-lg {
-  transform: scale(1.1);
+  transform: translateY(2px) scale(1.1);
+  filter: drop-shadow(0 3px 6px rgba(99, 102, 241, 0.25));
+}
+
+:root[data-theme="light"] .drop-zone:hover .icon-lg {
+  filter: drop-shadow(0 3px 6px rgba(99, 102, 241, 0.2));
+}
+
+:root[data-theme="dark"] .drop-zone:hover .icon-lg {
+  filter: drop-shadow(0 3px 6px rgba(99, 102, 241, 0.3));
+}
+
+.drop-zone.dragging .icon-lg {
+  transform: translateY(2px) scale(1.15);
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3));
+}
+
+:root[data-theme="light"] .drop-zone.dragging .icon-lg {
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.25));
+}
+
+:root[data-theme="dark"] .drop-zone.dragging .icon-lg {
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.35));
 }
 
 .drop-zone p {
@@ -390,7 +441,8 @@ main {
 }
 
 .clear-all-button:hover .icon {
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(239, 68, 68, 0.3));
 }
 
 .file-item {
@@ -492,7 +544,8 @@ main {
 }
 
 .remove-file-button:hover .icon {
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(239, 68, 68, 0.3));
 }
 
 .remove-text {
@@ -545,6 +598,16 @@ main {
   stroke: currentColor;
   stroke-width: 2;
   fill: none;
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.1));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="light"] .icon {
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.15));
+}
+
+:root[data-theme="dark"] .icon {
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.25));
 }
 
 .icon-lg {
@@ -552,6 +615,16 @@ main {
   height: 3rem;
   stroke-width: 1.5;
   color: var(--text-secondary);
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.2));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root[data-theme="light"] .icon-lg {
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.15));
+}
+
+:root[data-theme="dark"] .icon-lg {
+  filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.3));
 }
 
 .icon-spin {
@@ -569,15 +642,28 @@ main {
 
 /* Status Colors */
 .file-item[data-status="success"] .file-status {
-  color: #10b981;
+  color: var(--success-color);
+  filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.2));
 }
 
 .file-item[data-status="error"] .file-status {
-  color: #ef4444;
+  color: var(--error-color);
+  filter: drop-shadow(0 2px 4px rgba(239, 68, 68, 0.2));
 }
 
 .file-item[data-status="processing"] .file-status {
-  color: #6366f1;
+  color: var(--accent-color);
+  filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.2));
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 /* Responsive Design */

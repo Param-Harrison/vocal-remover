@@ -11,6 +11,15 @@ const os = require('os');
 // Check if we're in development mode
 const isDev = !app.isPackaged;
 
+// Get the correct ffmpeg path
+const getFfmpegPath = () => {
+  if (isDev) {
+    return ffmpeg;
+  }
+  // In production, ffmpeg is in the app.asar.unpacked directory
+  return path.join(process.resourcesPath, 'app.asar.unpacked', 'node_modules', 'ffmpeg-static', 'ffmpeg');
+};
+
 let mainWindow;
 let autoUpdater;
 
@@ -20,6 +29,42 @@ try {
   autoUpdater = updater;
   autoUpdater.autoDownload = false;
   autoUpdater.autoInstallOnAppQuit = true;
+
+  // Handle update errors gracefully
+  autoUpdater.on('error', (error) => {
+    console.warn('Auto-updater error:', error);
+    // Don't show error to user unless it's a critical error
+    if (error.code === 'ERR_UPDATER_INVALID_RELEASE_FEED') {
+      console.log('Update feed not available - skipping auto-updates');
+    }
+  });
+
+  // Handle update events
+  autoUpdater.on('update-available', () => {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'Update Available',
+      message: 'A new version is available. Would you like to download it now?',
+      buttons: ['Yes', 'No']
+    }).then(({ response }) => {
+      if (response === 0) {
+        autoUpdater.downloadUpdate();
+      }
+    });
+  });
+
+  autoUpdater.on('update-downloaded', () => {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'Update Ready',
+      message: 'A new version has been downloaded. Restart the application to apply the updates.',
+      buttons: ['Restart', 'Later']
+    }).then(({ response }) => {
+      if (response === 0) {
+        autoUpdater.quitAndInstall();
+      }
+    });
+  });
 } catch (error) {
   console.warn('Failed to load electron-updater:', error);
 }
@@ -63,8 +108,12 @@ function createWindow() {
   }
 
   // Set up auto-updater
-  if (!isDev) {
-    require('electron-updater').autoUpdater.checkForUpdatesAndNotify();
+  if (!isDev && autoUpdater) {
+    try {
+      autoUpdater.checkForUpdatesAndNotify();
+    } catch (error) {
+      console.warn('Failed to check for updates:', error);
+    }
   }
 
   // Handle window state
@@ -84,45 +133,12 @@ if (autoUpdater) {
     mainWindow?.webContents.send('update-status', 'checking-for-update');
   });
 
-  autoUpdater.on('update-available', (info) => {
-    mainWindow?.webContents.send('update-status', 'update-available', info);
-    dialog.showMessageBox(mainWindow, {
-      type: 'info',
-      title: 'Update Available',
-      message: `Version ${info.version} is available. Would you like to download it now?`,
-      buttons: ['Yes', 'No']
-    }).then(({ response }) => {
-      if (response === 0) {
-        autoUpdater.downloadUpdate();
-      }
-    });
-  });
-
   autoUpdater.on('update-not-available', (info) => {
     mainWindow?.webContents.send('update-status', 'update-not-available', info);
   });
 
-  autoUpdater.on('error', (err) => {
-    mainWindow?.webContents.send('update-status', 'error', err);
-    dialog.showErrorBox('Update Error', `An error occurred while checking for updates: ${err.message}`);
-  });
-
   autoUpdater.on('download-progress', (progressObj) => {
     mainWindow?.webContents.send('update-status', 'download-progress', progressObj);
-  });
-
-  autoUpdater.on('update-downloaded', (info) => {
-    mainWindow?.webContents.send('update-status', 'update-downloaded', info);
-    dialog.showMessageBox(mainWindow, {
-      type: 'info',
-      title: 'Update Ready',
-      message: `Version ${info.version} has been downloaded. Restart the application to apply the updates.`,
-      buttons: ['Restart', 'Later']
-    }).then(({ response }) => {
-      if (response === 0) {
-        autoUpdater.quitAndInstall();
-      }
-    });
   });
 }
 
@@ -183,6 +199,9 @@ ipcMain.handle('process-audio', async (event, filePath) => {
     // Create a temporary WAV file for processing
     const wavPath = path.join(outputDir, `${fileName}_temp.wav`);
 
+    // Get the correct ffmpeg path
+    const ffmpegPath = getFfmpegPath();
+
     // Convert to WAV if needed
     if (isVideo) {
       console.log('Converting video to WAV...');
@@ -192,7 +211,8 @@ ipcMain.handle('process-audio', async (event, filePath) => {
         progress: 'Converting video to audio...'
       });
       // Extract audio from video and convert to WAV
-      await execAsync(`${ffmpeg} -i "${filePath}" -vn -acodec pcm_s16le -ar 44100 -ac 2 "${wavPath}"`);
+      const videoCommand = `"${ffmpegPath}" -i "${filePath}" -vn -acodec pcm_s16le -ar 44100 -ac 2 "${wavPath}"`;
+      await execAsync(videoCommand);
     } else if (!filePath.toLowerCase().endsWith('.wav')) {
       console.log('Converting audio to WAV...');
       mainWindow.webContents.send('processing-status', {
@@ -201,7 +221,8 @@ ipcMain.handle('process-audio', async (event, filePath) => {
         progress: 'Converting audio format...'
       });
       // Convert audio to WAV
-      await execAsync(`${ffmpeg} -i "${filePath}" -acodec pcm_s16le -ar 44100 -ac 2 "${wavPath}"`);
+      const audioCommand = `"${ffmpegPath}" -i "${filePath}" -acodec pcm_s16le -ar 44100 -ac 2 "${wavPath}"`;
+      await execAsync(audioCommand);
     } else {
       // Already WAV, just copy
       fs.copyFileSync(filePath, wavPath);
@@ -214,7 +235,7 @@ ipcMain.handle('process-audio', async (event, filePath) => {
       status: 'processing',
       progress: 'Generating instrumental version...'
     });
-    const instrumentalCommand = `${ffmpeg} -i "${wavPath}" -af "pan=stereo|c0=c0-c1|c1=c1-c0" "${instrumentalPath}"`;
+    const instrumentalCommand = `"${ffmpegPath}" -i "${wavPath}" -af "pan=stereo|c0=c0-c1|c1=c1-c0" "${instrumentalPath}"`;
     await execAsync(instrumentalCommand);
 
     // Generate acapella version (isolate vocals)
@@ -224,7 +245,7 @@ ipcMain.handle('process-audio', async (event, filePath) => {
       status: 'processing',
       progress: 'Generating acapella version...'
     });
-    const acapellaCommand = `${ffmpeg} -i "${wavPath}" -af "pan=stereo|c0=c0+c1|c1=c0+c1" "${acapellaPath}"`;
+    const acapellaCommand = `"${ffmpegPath}" -i "${wavPath}" -af "pan=stereo|c0=c0+c1|c1=c0+c1" "${acapellaPath}"`;
     await execAsync(acapellaCommand);
 
     // Clean up temporary WAV file

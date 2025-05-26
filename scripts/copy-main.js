@@ -1,17 +1,17 @@
 const fs = require('fs');
 const path = require('path');
 
-// Create dist directory if it doesn't exist
-const distDir = path.join(__dirname, '../dist');
-if (!fs.existsSync(distDir)) {
-  fs.mkdirSync(distDir, { recursive: true });
-}
-
-// Copy main process files
 const filesToCopy = ['main.js', 'preload.js'];
+const srcDir = path.join(__dirname, '../src');
+const distDir = path.join(__dirname, '../dist');
+
+if (!fs.existsSync(distDir)) fs.mkdirSync(distDir);
+
 filesToCopy.forEach(file => {
-  const sourcePath = path.join(__dirname, '../src', file);
-  const destPath = path.join(distDir, file);
-  fs.copyFileSync(sourcePath, destPath);
-  console.log(`Copied ${file} to dist directory`);
+  const src = path.join(srcDir, file);
+  const dest = path.join(distDir, file);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, dest);
+    console.log(`Copied ${file} to dist/`);
+  }
 }); 

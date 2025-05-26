@@ -4,16 +4,44 @@ import './styles/App.css';
 
 // Icons
 const MicrophoneIcon = () => (
-  <svg className="icon" viewBox="0 0 24 24">
-    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
-    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+  <svg className="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="micGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style={{ stopColor: 'currentColor', stopOpacity: 0.85 }} />
+        <stop offset="100%" style={{ stopColor: 'currentColor', stopOpacity: 1 }} />
+      </linearGradient>
+      <filter id="micGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="0.2" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+    <path d="M12 3a2 2 0 0 0-2 2v5a2 2 0 0 0 4 0V5a2 2 0 0 0-2-2z" 
+      stroke="url(#micGradient)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#micGlow)" />
+    <path d="M19 10v1a7 7 0 0 1-14 0v-1" 
+      stroke="url(#micGradient)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#micGlow)" />
+    <path d="M12 15v4M9 19h6" 
+      stroke="url(#micGradient)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#micGlow)" />
   </svg>
 );
 
 const MicrophoneIconLarge = () => (
-  <svg className="icon-lg" viewBox="0 0 24 24">
-    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
-    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+  <svg className="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="micLargeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style={{ stopColor: 'currentColor', stopOpacity: 0.85 }} />
+        <stop offset="100%" style={{ stopColor: 'currentColor', stopOpacity: 1 }} />
+      </linearGradient>
+      <filter id="micLargeGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="0.2" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+    <path d="M12 3a2 2 0 0 0-2 2v5a2 2 0 0 0 4 0V5a2 2 0 0 0-2-2z" 
+      stroke="url(#micLargeGradient)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#micLargeGlow)" />
+    <path d="M19 10v1a7 7 0 0 1-14 0v-1" 
+      stroke="url(#micLargeGradient)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#micLargeGlow)" />
+    <path d="M12 15v4M9 19h6" 
+      stroke="url(#micLargeGradient)" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" filter="url(#micLargeGlow)" />
   </svg>
 );
 

@@ -38,6 +38,7 @@
     "electron": "^29.4.6",
     "electron-builder": "^24.13.3",
     "rimraf": "^6.0.1",
+    "sharp": "^0.34.2",
     "terser": "^5.39.2",
     "vite": "^6.3.5",
     "vite-plugin-static-copy": "^3.0.0",
@@ -73,10 +74,15 @@
       {
         "from": "node_modules/electron-updater",
         "to": "app.asar.unpacked/node_modules/electron-updater"
+      },
+      {
+        "from": "node_modules/ffmpeg-static",
+        "to": "app.asar.unpacked/node_modules/ffmpeg-static"
       }
     ],
     "asarUnpack": [
-      "node_modules/electron-updater/**/*"
+      "node_modules/electron-updater/**/*",
+      "node_modules/ffmpeg-static/**/*"
     ],
     "mac": {
       "category": "public.app-category.utilities",

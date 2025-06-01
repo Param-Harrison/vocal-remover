@@ -6,7 +6,7 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
 export default defineConfig({
   plugins: [
     react(),
-    process.env.NODE_ENV === 'production' && viteStaticCopy({
+    viteStaticCopy({
       targets: [
         {
           src: 'src/main.js',
@@ -15,10 +15,14 @@ export default defineConfig({
         {
           src: 'src/preload.js',
           dest: '.'
+        },
+        {
+          src: 'node_modules/ffmpeg-static/**/*',
+          dest: 'node_modules/ffmpeg-static'
         }
       ]
     })
-  ].filter(Boolean),
+  ],
   base: './',
   build: {
     outDir: 'dist',
@@ -26,7 +30,8 @@ export default defineConfig({
     assetsDir: '.',
     rollupOptions: {
       input: {
-        index: path.resolve(__dirname, 'index.html')
+        index: path.resolve(__dirname, 'index.html'),
+        preload: path.resolve(__dirname, 'src/preload.js')
       },
       external: [
         'electron',
@@ -77,7 +82,6 @@ export default defineConfig({
         '.js': 'jsx',
       },
     },
-    exclude: ['electron']
   },
   server: {
     port: 5173

@@ -7,11 +7,12 @@ const MicrophoneIcon = () => (
   <svg className="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="micGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style={{ stopColor: 'currentColor', stopOpacity: 0.85 }} />
-        <stop offset="100%" style={{ stopColor: 'currentColor', stopOpacity: 1 }} />
+        <stop offset="0%" style={{ stopColor: '#F97316', stopOpacity: 1 }} />
+        <stop offset="50%" style={{ stopColor: '#C026D3', stopOpacity: 1 }} />
+        <stop offset="100%" style={{ stopColor: '#9333EA', stopOpacity: 1 }} />
       </linearGradient>
       <filter id="micGlow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="0.2" result="blur" />
+        <feGaussianBlur stdDeviation="0.5" result="blur" />
         <feComposite in="SourceGraphic" in2="blur" operator="over" />
       </filter>
     </defs>
@@ -28,11 +29,12 @@ const MicrophoneIconLarge = () => (
   <svg className="icon-lg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="micLargeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" style={{ stopColor: 'currentColor', stopOpacity: 0.85 }} />
-        <stop offset="100%" style={{ stopColor: 'currentColor', stopOpacity: 1 }} />
+        <stop offset="0%" style={{ stopColor: '#F97316', stopOpacity: 1 }} />
+        <stop offset="50%" style={{ stopColor: '#C026D3', stopOpacity: 1 }} />
+        <stop offset="100%" style={{ stopColor: '#9333EA', stopOpacity: 1 }} />
       </linearGradient>
       <filter id="micLargeGlow" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur stdDeviation="0.2" result="blur" />
+        <feGaussianBlur stdDeviation="0.5" result="blur" />
         <feComposite in="SourceGraphic" in2="blur" operator="over" />
       </filter>
     </defs>
@@ -58,8 +60,19 @@ const MoonIcon = () => (
 );
 
 const TrashIcon = () => (
-  <svg className="icon" viewBox="0 0 24 24">
-    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+  <svg className="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="trashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style={{ stopColor: 'currentColor', stopOpacity: 0.8 }} />
+        <stop offset="100%" style={{ stopColor: 'currentColor', stopOpacity: 1 }} />
+      </linearGradient>
+      <filter id="trashGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="0.5" result="blur" />
+        <feComposite in="SourceGraphic" in2="blur" operator="over" />
+      </filter>
+    </defs>
+    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" 
+      stroke="url(#trashGradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" filter="url(#trashGlow)" />
   </svg>
 );
 

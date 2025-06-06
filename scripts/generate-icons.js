@@ -3,31 +3,67 @@ const path = require('path');
 const sharp = require('sharp');
 
 const microphoneIconSvg = `
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 24 26" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="micGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#6366F1;stop-opacity:1" />
+    <!-- Orange to Purple gradient -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F97316;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#C026D3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#9333EA;stop-opacity:1" />
     </linearGradient>
+    
+    <!-- Subtle highlight gradient -->
+    <linearGradient id="highlightGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.25" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0.05" />
+    </linearGradient>
+    
+    <!-- Soft shadow -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#9333EA" flood-opacity="0.15"/>
+    </filter>
+    
+    <!-- Inner glow -->
     <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="0.5" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
+    
+    <!-- Subtle noise texture -->
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.02 0"/>
+    </filter>
   </defs>
-  <!-- Main microphone with gradient -->
-  <path fill="url(#micGradient)" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
-  <path fill="url(#micGradient)" d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
   
-  <!-- Inner glow effect -->
-  <path fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.2" filter="url(#glow)" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
-  <path fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.2" filter="url(#glow)" d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+  <!-- Background with subtle noise -->
+  <rect x="0" y="0" width="24" height="26" rx="6" fill="#000000" opacity="0.02" filter="url(#noise)"/>
   
-  <!-- Decorative elements -->
-  <path d="M12 2v12" stroke="#FFFFFF" stroke-width="0.3" stroke-opacity="0.15" stroke-dasharray="1 1" />
-  <path d="M5 11h14" stroke="#FFFFFF" stroke-width="0.3" stroke-opacity="0.15" stroke-dasharray="1 1" />
+  <!-- Main microphone shape with gradient -->
+  <path fill="url(#mainGradient)" filter="url(#shadow)" d="M12 2C9.79 2 8 3.79 8 6v6c0 2.21 1.79 4 4 4s4-1.79 4-4V6c0-2.21-1.79-4-4-4z" />
+  
+  <!-- Microphone stand -->
+  <path fill="url(#mainGradient)" d="M12 16c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2s2-.9 2-2v-2c0-1.1-.9-2-2-2z" />
   
   <!-- Subtle highlight -->
-  <path fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.1" d="M12 2L9 5" />
+  <path fill="url(#highlightGradient)" d="M12 2C9.79 2 8 3.79 8 6v6c0 2.21 1.79 4 4 4s4-1.79 4-4V6c0-2.21-1.79-4-4-4z" opacity="0.1" />
+  
+  <!-- Inner glow -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.2" filter="url(#glow)" d="M12 2C9.79 2 8 3.79 8 6v6c0 2.21 1.79 4 4 4s4-1.79 4-4V6c0-2.21-1.79-4-4-4z" />
+  
+  <!-- Sound waves -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" opacity="0.6" d="M4 12c2-2 4-3 8-3s6 1 8 3" />
+  <path fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-linecap="round" opacity="0.4" d="M2 14c3-2 5-3 10-3s7 1 10 3" />
+  
+  <!-- Decorative elements -->
+  <circle cx="12" cy="6" r="1" fill="#FFFFFF" opacity="0.3" />
+  <circle cx="12" cy="10" r="0.5" fill="#FFFFFF" opacity="0.2" />
+  
+  <!-- Top highlight -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.2" d="M8 6h8" />
+  
+  <!-- Bottom highlight -->
+  <path fill="none" stroke="#FFFFFF" stroke-width="0.5" stroke-opacity="0.1" d="M8 12h8" />
 </svg>
 `;
 

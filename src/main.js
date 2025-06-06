@@ -80,11 +80,19 @@ function createWindow() {
       preload: path.join(__dirname, 'preload.js'),
       webSecurity: true,
       allowRunningInsecureContent: false,
-      sandbox: true
+      sandbox: true,
+      devTools: isDev // Only enable dev tools in development mode
     },
     titleBarStyle: 'hiddenInset',
     backgroundColor: '#ffffff'
   });
+
+  // Disable right-click context menu in production
+  if (!isDev) {
+    mainWindow.webContents.on('context-menu', (e) => {
+      e.preventDefault();
+    });
+  }
 
   // Set CSP header
   mainWindow.webContents.session.webRequest.onHeadersReceived((details, callback) => {
@@ -104,6 +112,24 @@ function createWindow() {
     mainWindow.webContents.openDevTools();
   } else {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+    // Disable keyboard shortcuts for dev tools in production
+    mainWindow.webContents.on('before-input-event', (event, input) => {
+      if (input.control && input.key.toLowerCase() === 'i') {
+        event.preventDefault();
+      }
+      if (input.control && input.key.toLowerCase() === 'shift' && input.key.toLowerCase() === 'i') {
+        event.preventDefault();
+      }
+      if (input.control && input.key.toLowerCase() === 'shift' && input.key.toLowerCase() === 'c') {
+        event.preventDefault();
+      }
+      if (input.control && input.key.toLowerCase() === 'u') {
+        event.preventDefault();
+      }
+      if (input.f12) {
+        event.preventDefault();
+      }
+    });
   }
 
   // Set up auto-updater

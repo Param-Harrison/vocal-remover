@@ -40,7 +40,7 @@
     "rimraf": "^6.0.1",
     "sharp": "^0.34.2",
     "terser": "^5.39.2",
-    "vite": "^6.3.5",
+    "vite": "^6.3.6",
     "vite-plugin-static-copy": "^3.0.0",
     "wait-on": "^8.0.3"
   },

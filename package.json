@@ -35,7 +35,7 @@
     "concurrently": "^8.2.2",
     "copyfiles": "^2.4.1",
     "cross-env": "^7.0.3",
-    "electron": "^29.4.6",
+    "electron": "^35.7.5",
     "electron-builder": "^24.13.3",
     "rimraf": "^6.0.1",
     "sharp": "^0.34.2",
